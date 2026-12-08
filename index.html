@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brainica</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF; --ink:#111110; --pencil:#6E6E69; --rule:#E9E9E4; --soft:#F7F7F3;
+  --yellow:#FFF04A; --pink:#FF9BDD; --blue:#8ED8FF; --green:#A6F29A;
+  --sans:'Inter Tight',system-ui,sans-serif; --serif:'Newsreader',Georgia,serif; --mono:'Geist Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pencil)}
+.serif{font-family:var(--serif)}
+.muted{color:var(--pencil)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise .35s both}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;gap:16px;flex-wrap:wrap}
+.wordmark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.04em}
+.wordmark i{width:20px;height:20px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav a,.nav button{font-size:14px;font-weight:500;color:var(--pencil);text-decoration:none;padding:8px 12px;border-radius:999px}
+.nav a:hover,.nav button:hover{color:var(--ink);background:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1.5px solid var(--ink);font-size:13px;font-weight:600;background:var(--paper)}
+.chip.y{background:var(--yellow)}
+.keychip{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1.5px dashed var(--pencil);color:var(--pencil)}
+.keychip.on{border:1.5px solid var(--ink);color:var(--ink);background:var(--green)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;background:var(--ink);color:var(--yellow);font-weight:600;font-size:16px;box-shadow:3px 3px 0 var(--yellow),3px 3px 0 1.5px var(--ink);transition:transform .08s}
+.btn:active{transform:translate(2px,2px)}
+.btn:disabled{opacity:.25;cursor:default}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.btn.sm{padding:9px 15px;font-size:14px}
+.btn.y{background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.linkbtn{font-size:14px;font-weight:500;color:var(--pencil);text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--ink)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px 60px}
+h1.display{font-size:52px;line-height:1.02;letter-spacing:-.045em;font-weight:800}
+h2.display{font-size:34px;line-height:1.08;letter-spacing:-.035em;font-weight:800}
+.tutorline{font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--ink)}
+
+/* home: time picker */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin:18px 0 26px;flex-wrap:wrap}
+.times{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;margin-bottom:34px}
+.time{border:1.5px solid var(--ink);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-height:170px;transition:transform .1s;background:var(--paper)}
+.time:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.time.deep{background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--yellow)}
+.time.deep:hover{box-shadow:8px 8px 0 var(--yellow)}
+.time.deep .mono{color:#A8A8A0}
+.time .big{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.time .sub{font-size:14px;color:var(--pencil)}
+.time.deep .sub{color:#CFCFC8}
+.time .go{margin-top:auto;font-weight:600;font-size:15px}
+.time.deep .go{color:var(--yellow)}
+
+/* map */
+.addbar{display:flex;gap:10px;align-items:center;border:1.5px solid var(--ink);border-radius:999px;padding:6px 6px 6px 20px;max-width:560px;flex:1}
+.addbar input{flex:1;border:0;outline:0;font-size:16px;background:transparent;min-width:120px}
+.maphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:16px;flex-wrap:wrap}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.area{border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:9px;min-height:260px;border:1.5px solid var(--rule)}
+.area h3{font-size:15px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.area h3 i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+.node{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;border:1.5px solid var(--ink);background:var(--paper);font-size:15px;font-weight:600;position:relative;width:100%;transition:transform .08s}
+.node:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--ink)}
+.node .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node.fading{border-style:dashed;color:var(--pencil);background:transparent}
+.node.fading .nm::after{content:" · fading";font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.node.unplaced{border-color:var(--rule);color:var(--pencil)}
+.pathno{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--yellow);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.editing .node{outline:2px dashed transparent}
+.editing .node:not(.onpath){opacity:.75}
+.lvl{display:flex;gap:3px;flex-shrink:0}
+.lvl b{width:7px;height:14px;border-radius:2px;border:1.2px solid var(--ink);background:var(--paper)}
+.lvl b.f{background:var(--ink)}
+.lvl.q{font-family:var(--mono);font-size:12px;color:var(--pencil)}
+.legend{display:flex;gap:22px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.legend span{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--pencil)}
+.bg-pink{background:color-mix(in srgb,var(--pink) 30%,white)} .dot-pink{background:var(--pink)}
+.bg-blue{background:color-mix(in srgb,var(--blue) 30%,white)} .dot-blue{background:var(--blue)}
+.bg-yellow{background:color-mix(in srgb,var(--yellow) 40%,white)} .dot-yellow{background:var(--yellow)}
+.bg-green{background:color-mix(in srgb,var(--green) 32%,white)} .dot-green{background:var(--green)}
+.bg-other{background:var(--soft)} .dot-other{background:#ddd}
+
+/* panel */
+.scrim{position:fixed;inset:0;background:rgba(17,17,16,.28);z-index:40;animation:rise .2s both}
+.panel{position:fixed;top:0;right:0;bottom:0;width:540px;max-width:100vw;background:var(--paper);border-left:1.5px solid var(--ink);z-index:41;overflow:auto;padding:32px 36px;animation:slidein .25s both}
+@keyframes slidein{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.bar5{display:flex;gap:5px}
+.bar5 b{flex:1;height:12px;border-radius:3px;border:1.5px solid var(--ink)}
+.bar5 b.f{background:var(--ink)}
+.subrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.subrow .nm{flex:1;font-weight:600}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1.2px solid var(--ink)}
+.tag.next{background:var(--yellow)}
+.evi{padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.45}
+.evi .mono{font-size:10px;display:block;margin-bottom:3px}
+
+/* session start */
+.chapters{display:flex;flex-direction:column;gap:12px;margin:28px 0}
+.chap{display:flex;gap:18px;align-items:center;padding:18px 22px;border:1.5px solid var(--ink);border-radius:18px}
+.chap .n{font-family:var(--mono);font-size:13px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chap .t{flex:1;font-weight:600;font-size:17px}
+.chap .k{font-size:14px;color:var(--pencil);font-weight:400;display:block;margin-top:2px}
+.chap.last{background:var(--ink);color:var(--paper)}
+.chap.last .n{border-color:var(--yellow);color:var(--yellow)}
+.chap.last .k{color:#CFCFC8}
+
+/* card frame */
+.frame{min-height:100vh;display:flex;flex-direction:column;background:var(--soft)}
+.ftop{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;gap:16px;background:var(--paper);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.pills{display:flex;gap:6px;align-items:center}
+.pills b{width:34px;height:8px;border-radius:99px;border:1.3px solid var(--ink)}
+.pills b.done{background:var(--ink)} .pills b.cur{background:var(--yellow)}
+.fbody{flex:1;display:flex;justify-content:center;padding:34px 24px 200px}
+.card{width:100%;max-width:780px;background:var(--paper);border:1.5px solid var(--ink);border-radius:26px;padding:38px 44px;box-shadow:5px 5px 0 var(--ink);align-self:flex-start}
+.card .kind{display:inline-block;margin-bottom:14px}
+.card h2{font-size:32px;line-height:1.1;letter-spacing:-.035em;font-weight:800;margin-bottom:18px}
+.prose p{font-family:var(--serif);font-size:20px;line-height:1.55;margin-bottom:14px}
+.diagram{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:22px 0}
+.diagram .box{border:1.5px solid var(--ink);border-radius:14px;padding:14px;font-size:14px;line-height:1.4}
+.diagram .box .mono{display:block;margin-bottom:6px;font-size:10px}
+.diagram .box.mid{background:var(--yellow)}
+.diagram .arr{align-self:center;font-weight:800;font-size:20px}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px;flex-wrap:wrap}
+.q{margin-top:22px;padding-top:22px;border-top:1.5px dashed var(--rule)}
+.q .qq{font-weight:700;font-size:19px;letter-spacing:-.01em;margin-bottom:12px;line-height:1.35}
+.opt{display:block;width:100%;padding:13px 16px;border:1.5px solid var(--ink);border-radius:14px;margin-bottom:8px;font-size:16px;line-height:1.4;background:var(--paper)}
+.opt:hover:not(:disabled){background:var(--soft)}
+.opt.right{background:var(--green)} .opt.wrong{background:var(--pink)}
+.opt:disabled{cursor:default}
+.why{font-family:var(--serif);font-size:17px;line-height:1.5;padding:12px 16px;border-left:3px solid var(--ink);margin-top:6px;background:var(--soft);border-radius:0 10px 10px 0}
+
+.player{aspect-ratio:16/9;background:var(--ink);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--paper);gap:14px;position:relative;overflow:hidden}
+.player .play{width:74px;height:74px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:26px}
+.player .clip{position:absolute;bottom:14px;left:16px;right:16px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:#CFCFC8}
+.watchfor{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--yellow);border:1.5px solid var(--ink)}
+
+.rp{display:grid;grid-template-columns:1fr 220px;gap:22px}
+.persona{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.persona .av{width:48px;height:48px;border-radius:50%;background:var(--pink);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:380px;overflow:auto;padding:4px 2px 10px}
+.msg{padding:12px 15px;border-radius:16px;max-width:88%;font-size:16px;line-height:1.45}
+.msg.them{background:var(--soft);border:1.3px solid var(--rule);font-family:var(--serif);font-size:18px;align-self:flex-start}
+.msg.me{background:var(--ink);color:var(--paper);align-self:flex-end}
+.rubric{border:1.5px solid var(--ink);border-radius:16px;padding:16px;font-size:14px;line-height:1.4;align-self:start}
+.rubric li{list-style:none;padding:7px 0;border-bottom:1px solid var(--rule);display:flex;gap:8px}
+.rubric li:last-child{border:0}
+.rubric li::before{content:"";width:13px;height:13px;border:1.3px solid var(--ink);border-radius:3px;flex-shrink:0;margin-top:2px}
+.ta{width:100%;border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.5;resize:vertical;outline:none;min-height:90px;background:var(--paper)}
+.ta:focus{box-shadow:3px 3px 0 var(--yellow)}
+
+.verdict{margin-top:20px;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden}
+.verdict .vh{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-bottom:1.5px solid var(--ink);gap:10px}
+.vrow{display:flex;gap:14px;padding:13px 18px;border-bottom:1px solid var(--rule);align-items:flex-start;font-size:15px;line-height:1.45}
+.vrow:last-child{border:0}
+.badge{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;padding:4px 9px;border-radius:6px;border:1.3px solid var(--ink);flex-shrink:0;width:62px;text-align:center}
+.badge.pass{background:var(--green)} .badge.close{background:var(--yellow)} .badge.miss{background:var(--pink)}
+.vsum{padding:14px 18px;font-family:var(--serif);font-size:17px;line-height:1.5}
+
+/* bottom ask bar */
+.askbar{position:fixed;left:0;right:0;bottom:0;padding:14px 32px 18px;background:linear-gradient(transparent,var(--soft) 30%);z-index:20}
+.askin{max-width:780px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.askbox{flex:1;display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:5px 5px 5px 18px;background:var(--paper)}
+.askbox input{flex:1;border:0;outline:0;font-size:15px;background:transparent;min-width:60px}
+.tutorlog{max-width:780px;margin:0 auto 10px;display:flex;flex-direction:column;gap:8px;max-height:38vh;overflow:auto}
+.tl{background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;padding:13px 16px;font-family:var(--serif);font-size:17px;line-height:1.5;animation:rise .25s both}
+.tl.me{font-family:var(--sans);font-size:14px;background:var(--soft);border-color:var(--rule);align-self:flex-end;max-width:80%}
+.tl .mono{display:block;font-size:10px;margin-bottom:4px}
+.tl .x{float:right;color:var(--pencil);font-size:13px}
+
+/* level-up */
+.levelup{min-height:100vh;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;position:relative;overflow:hidden}
+.levelup .from{font-size:150px;font-weight:800;letter-spacing:-.06em;line-height:1;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.levelup h1{font-size:46px;letter-spacing:-.04em;line-height:1.05;font-weight:800;max-width:820px;margin:16px 0}
+.levelup .bar5{width:380px;max-width:80vw;margin:18px auto}
+.levelup .bar5 b{height:18px;background:var(--paper)} .levelup .bar5 b.f{background:var(--ink)}
+.levelup .bar5 b.new{animation:fill .6s .5s both}
+@keyframes fill{from{background:var(--paper)}to{background:var(--ink)}}
+.confetti{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);animation:fall 2.6s ease-in both}
+@keyframes fall{from{transform:translateY(-60vh) rotate(0)}to{transform:translateY(0) rotate(240deg)}}
+
+/* end + week */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0}
+.stat{border:1.5px solid var(--ink);border-radius:20px;padding:20px 22px}
+.stat .mono{display:block;margin-bottom:10px}
+.mv{display:flex;justify-content:space-between;padding:8px 0;font-weight:600;border-bottom:1px solid var(--rule)}
+.mv:last-child{border:0}
+.weeks{display:flex;gap:10px;margin:24px 0;flex-wrap:wrap}
+.wk{width:86px;height:86px;border-radius:16px;border:1.5px solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-family:var(--mono);font-size:11px}
+.wk.done{background:var(--ink);color:var(--yellow)}
+.wk.freeze{background:var(--blue)}
+.wk.miss{border-style:dashed;color:var(--pencil)}
+.wk.cur{background:var(--yellow)}
+
+/* doc */
+.tabs{display:flex;gap:6px;margin:22px 0}
+.tabs button{padding:9px 16px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;font-size:14px}
+.tabs button.on{background:var(--ink);color:var(--yellow)}
+.tabs button:disabled{opacity:.35;cursor:default}
+.drop{border:1.5px dashed var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.found{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.sticker{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:16px;border:1.5px solid var(--ink);max-width:340px;cursor:pointer;text-align:left}
+.sticker.off{opacity:.38;text-decoration:line-through}
+.sticker .w{font-size:13px;color:var(--pencil);font-weight:400;margin-top:3px;line-height:1.35}
+
+/* phone snack */
+.phonewrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--soft);padding:24px}
+.phone{width:390px;max-width:100%;min-height:760px;background:var(--paper);border:1.5px solid var(--ink);border-radius:40px;padding:28px 24px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink)}
+@media (max-width:520px){.phonewrap{padding:0;background:var(--paper)}.phone{border:0;border-radius:0;box-shadow:none;min-height:100vh}}
+.phone .opt{font-size:15px}
+.snackrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule);font-weight:600}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(17,17,16,.4);z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}
+.mbox{background:var(--paper);border:1.5px solid var(--ink);border-radius:24px;padding:30px 32px;width:520px;max-width:100%;box-shadow:6px 6px 0 var(--ink);animation:rise .25s both}
+.field{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.field input,.field select{border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;font-size:15px;outline:none;background:var(--paper)}
+.field input:focus{box-shadow:3px 3px 0 var(--yellow)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:14px;animation:rise .25s both;max-width:90vw}
+.toast.err{background:var(--pink);color:var(--ink);border:1.5px solid var(--ink)}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:-3px}
+.thinking{display:flex;gap:10px;align-items:center;color:var(--pencil);font-size:14px;padding:10px 0}
+
+@media (max-width:980px){
+  .map{grid-template-columns:repeat(2,1fr)}
+  .times{grid-template-columns:1fr}
+  .rp{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .wrap{padding:0 18px 60px} .top{padding:16px 18px}
+  .map{grid-template-columns:1fr}
+  h1.display{font-size:38px}
+  .card{padding:26px 22px}
+  .diagram{grid-template-columns:1fr}.diagram .arr{transform:rotate(90deg);justify-self:center}
+  .ftop{padding:14px 18px}.askbar{padding:12px 14px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<div id="toast"></div>
+<script>
+/* =====================================================================
+   Brainica — live test build.
+   Everything runs in the browser. Your Claude API key is kept in this
+   browser's localStorage and sent only to api.anthropic.com.
+   ===================================================================== */
+
+const API_URL = 'https://api.anthropic.com/v1/messages';
+const MODELS = [
+  {id:'claude-opus-5-5', label:'Claude Opus 5.5 (best)'},
+  {id:'claude-sonnet-5-5', label:'Claude Sonnet 5.5 (faster, cheaper)'},
+  {id:'claude-haiku-5-5', label:'Claude Haiku 5.5 (fastest)'},
+];
+const KEY_LS = 'brainica.key', MODEL_LS = 'brainica.model', STATE_LS = 'brainica.state.v1';
+
+const AREAS = [
+  {id:'fund', name:'Fundraising', color:'pink'},
+  {id:'ai', name:'Building with AI', color:'blue'},
+  {id:'sell', name:'Selling', color:'yellow'},
+  {id:'mind', name:'Mind', color:'green'},
+  {id:'other', name:'Everything else', color:'other'},
+];
+
+/* ---------------- seed state ---------------- */
+function seed(){
+  const N = (id,name,area,level,extra={}) => ({id,name,area,level,fading:false,path:null,subskills:[],evidence:[],...extra});
+  return {
+    nodes:[
+      N('term-sheets','Term sheets','fund',3,{fading:true}),
+      N('pitch','Pitch narrative','fund',1,{path:1,
+        subskills:[{name:'One-line',level:3},{name:'Why now',level:0},{name:'Traction',level:1},{name:'The ask',level:null}],
+        evidence:[
+          {date:'Nov 28',text:'Wrote a one-liner Maya-the-investor called "instantly clear". One-line → 3.'},
+          {date:'Nov 21',text:'Placement: answered "why now" with market size. That\'s the gap.'},
+          {date:'Nov 21',text:'Placement: explained traction as total users, missed retention.'},
+        ]}),
+      N('investor-targeting','Investor targeting','fund',null,{path:2}),
+      N('running-raise','Running a raise','fund',null),
+      N('cap-tables','Cap tables','fund',null),
+      N('claude-code','Claude Code','ai',3),
+      N('github','GitHub','ai',2),
+      N('ai-agents','AI agents','ai',null,{path:4,needs:'GitHub 3'}),
+      N('mcp','MCP servers','ai',null),
+      N('eval-ai','Evaluating AI output','ai',1),
+      N('discovery','Discovery calls','sell',2,{path:3}),
+      N('cold-outbound','Cold outbound','sell',null),
+      N('pricing','Pricing','sell',1),
+      N('negotiation','Negotiation','sell',null),
+      N('decisions','Decisions','mind',3,{fading:true}),
+      N('biases','Cognitive biases','mind',2),
+      N('habits','Why habits stick','mind',null),
+    ],
+    streak:{weeks:5, thisWeek:2, goal:3, history:['done','done','freeze','done','done','done','done','cur']},
+    plans:{},
+    log:[],
+  };
+}
+let S = loadState();
+function loadState(){ try{ const s = JSON.parse(localStorage.getItem(STATE_LS)); if(s && s.nodes) return s; }catch(e){} return seed(); }
+function save(){ localStorage.setItem(STATE_LS, JSON.stringify(S)); }
+const node = id => S.nodes.find(n=>n.id===id);
+const areaOf = n => AREAS.find(a=>a.id===n.area) || AREAS[4];
+const pathNodes = () => S.nodes.filter(n=>n.path!=null).sort((a,b)=>a.path-b.path);
+function renumberPath(){ pathNodes().forEach((n,i)=>n.path=i+1); }
+function recomputeLevel(n){
+  const ls = n.subskills.map(s=>s.level).filter(l=>l!=null);
+  if(ls.length) n.level = Math.round(ls.reduce((a,b)=>a+b,0)/ls.length);
+}
+
+/* ---------------- helpers ---------------- */
+const $ = s => document.querySelector(s);
+const h = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) || ('t'+Date.now());
+const today = () => new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function toast(msg, err){ const t=document.createElement('div'); t.className='toast'+(err?' err':''); t.textContent=msg; $('#toast').appendChild(t); setTimeout(()=>t.remove(), err?6000:2800); }
+function lvlBar(l){ if(l==null) return '<span class="lvl q">?</span>'; return '<span class="lvl">'+[1,2,3,4,5].map(i=>`<b class="${i<=l?'f':''}"></b>`).join('')+'</span>'; }
+function bar5(l, newFrom){ return '<div class="bar5">'+[1,2,3,4,5].map(i=>`<b class="${i<=l?'f':''} ${newFrom!=null&&i>newFrom&&i<=l?'new':''}"></b>`).join('')+'</div>'; }
+function go(hash){ location.hash = hash; }
+
+/* ---------------- Claude API ---------------- */
+const getKey = () => localStorage.getItem(KEY_LS) || '';
+const getModel = () => localStorage.getItem(MODEL_LS) || MODELS[0].id;
+const live = () => !!getKey();
+class NoKey extends Error{}
+
+async function claude({system, messages, schema, effort='low', max_tokens=8000}){
+  const key = getKey();
+  if(!key) throw new NoKey('No API key');
+  const model = getModel();
+  const body = {model, max_tokens, system, messages, output_config:{effort}};
+  if(schema) body.output_config.format = {type:'json_schema', schema};
+  const headers = {
+    'content-type':'application/json',
+    'x-api-key':key,
+    'anthropic-version':'2026-10-21',
+    'anthropic-dangerous-direct-browser-access':'true',
+  };
+  // Server-side refusal fallback (Opus / Sonnet only)
+  if(!model.startsWith('claude-haiku')){ headers['anthropic-beta']='server-side-fallback-2026-07-01'; body.fallbacks='default'; }
+  let res;
+  try{ res = await fetch(API_URL,{method:'POST',headers,body:JSON.stringify(body)}); }
+  catch(e){ throw new Error('Could not reach api.anthropic.com ('+e.message+')'); }
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok){
+    const m = data?.error?.message || ('HTTP '+res.status);
+    if(res.status===401) throw new Error('Your API key was rejected (401). Check it in Settings.');
+    if(res.status===429) throw new Error('Rate limited (429). Wait a moment and try again.');
+    throw new Error(m);
+  }
+  if(data.stop_reason==='refusal') throw new Error('Claude declined to answer this one.');
+  if(data.stop_reason==='max_tokens') throw new Error('The answer ran out of room. Try again.');
+  const text = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+  if(!schema) return text.trim();
+  try{ return JSON.parse(text); }catch(e){ throw new Error('Got malformed JSON back. Try again.'); }
+}
+function apiError(e){ if(e instanceof NoKey){ toast('Add your Claude API key in Settings to make this live.', true); openSettings(); } else toast(e.message, true); }
+
+const TUTOR_SYSTEM = `You are Brainica's tutor: a Socratic tutor for a busy startup founder (the learner).
+Voice: warm, direct, concise. Plain words. Never more than ~90 words unless asked.
+Teach by asking: when the learner is stuck, give the smallest hint that gets them moving, then end with one short question back to them.
+If they say "I don't know", give a tiny worked example, then ask an easier version of the question.
+Never just hand over the full answer to a check question they haven't attempted. No markdown headers; plain sentences.`;
+
+const MCQ = {type:'object',additionalProperties:false,required:['question','options','answer','why'],properties:{
+  question:{type:'string'}, options:{type:'array',items:{type:'string'}}, answer:{type:'integer',description:'0-based index of the correct option'}, why:{type:'string'}}};
+
+const PLAN_SCHEMA = {type:'object',additionalProperties:false,
+  required:['title','goal','subskill','video','explainer','spot','roleplay','real'],
+  properties:{
+    title:{type:'string',description:'Short imperative session headline, under 8 words, e.g. "Make them feel why now."'},
+    goal:{type:'string',description:'What the learner will be able to do, starting with a verb, lowercase, e.g. "make investors feel why now"'},
+    subskill:{type:'string',description:'The 1-3 word subskill this session levels up'},
+    video:{type:'object',additionalProperties:false,required:['title','search','watchFor','oneMin'],properties:{
+      title:{type:'string'}, search:{type:'string',description:'A YouTube search query likely to find a great short talk or explainer on this'},
+      watchFor:{type:'string',description:'One sentence: what to watch for'}, oneMin:{type:'string',description:'The 1-minute read version, ~110 words'}}},
+    explainer:{type:'object',additionalProperties:false,required:['heading','paragraphs','diagram','check'],properties:{
+      heading:{type:'string'}, paragraphs:{type:'array',items:{type:'string'},description:'2-3 short paragraphs'},
+      diagram:{type:'array',description:'Exactly 3 boxes for a simple before -> key idea -> after diagram',items:{type:'object',additionalProperties:false,required:['label','text'],properties:{label:{type:'string'},text:{type:'string'}}}},
+      check:MCQ}},
+    spot:{type:'object',additionalProperties:false,required:['title','questions'],properties:{
+      title:{type:'string'}, questions:{type:'array',items:MCQ,description:'Exactly 3 multiple-choice questions, 4 options each, testing recognition of good vs bad examples'}}},
+    roleplay:{type:'object',additionalProperties:false,required:['persona','role','setup','opening','rubric'],properties:{
+      persona:{type:'string',description:'A first name'}, role:{type:'string',description:'e.g. "Seed partner, skeptical"'},
+      setup:{type:'string'}, opening:{type:'string',description:'The persona\'s first line, a pointed question'},
+      rubric:{type:'array',items:{type:'string'},description:'3-4 short criteria'}}},
+    real:{type:'object',additionalProperties:false,required:['task','rubric'],properties:{
+      task:{type:'string',description:'A real, small deliverable the learner can write in under 15 minutes, applied to their own startup'},
+      rubric:{type:'array',items:{type:'string'},description:'3-4 short criteria'}}},
+  }};
+
+const GRADE_SCHEMA = {type:'object',additionalProperties:false,required:['verdict','rows','summary'],properties:{
+  verdict:{type:'string',enum:['pass','close','miss']},
+  rows:{type:'array',items:{type:'object',additionalProperties:false,required:['criterion','verdict','note'],properties:{
+    criterion:{type:'string'}, verdict:{type:'string',enum:['pass','close','miss']}, note:{type:'string',description:'One specific sentence, quoting the learner where useful'}}}},
+  summary:{type:'string',description:'Two sentences max: what is strong, and the single most useful fix'}}};
+
+const TOPICS_SCHEMA = {type:'object',additionalProperties:false,required:['topics'],properties:{
+  topics:{type:'array',items:{type:'object',additionalProperties:false,required:['name','area','why','where'],properties:{
+    name:{type:'string',description:'1-3 words, title case'}, area:{type:'string',enum:['fund','ai','sell','mind','other']},
+    why:{type:'string',description:'One short line on why it matters for this learner'}, where:{type:'string',description:'Where in the source it came from, e.g. "p. 3" or "your note"'}}}}}};
+
+const QS_SCHEMA = {type:'object',additionalProperties:false,required:['questions'],properties:{questions:{type:'array',items:MCQ}}};
+
+async function grade({rubric, task, submission}){
+  return claude({
+    effort:'medium',
+    system:`You are Brainica's grader, separate from the tutor. Grade strictly and only against the rubric. "pass" = clearly meets it, "close" = partly, "miss" = not there. Overall verdict: pass only if no row is miss and at most one is close. Be specific and kind; quote the learner's words.`,
+    messages:[{role:'user',content:`TASK:\n${task}\n\nRUBRIC (one row per item, keep the order):\n${rubric.map((r,i)=>`${i+1}. ${r}`).join('\n')}\n\nLEARNER SUBMISSION:\n"""\n${submission}\n"""`}],
+    schema:GRADE_SCHEMA,
+  });
+}
+
+/* ---------------- scripted content (demo mode) ---------------- */
+const SCRIPTED_PLAN = {
+  title:'Make them feel why now.', goal:'make investors feel why now', subskill:'Why now',
+  video:{title:'How great founders answer "why now"', search:'why now startup pitch investors', clip:'3:12 → 7:04',
+    watchFor:'The one change in the world the speaker names, and how fast they get to it.',
+    oneMin:'Every investor asks some version of "why now?" They are not asking if your idea is good. They are asking why it could not have worked five years ago, and why it will be too late in two. The best answers name a single shift: a cost that collapsed, a behaviour that flipped, a rule that changed. Then they show the product riding that shift. Weak answers talk about market size or say "AI is big". Strong answers are a before-and-after the listener can picture.'},
+  explainer:{heading:'Why now = what changed',
+    paragraphs:['Investors aren\'t asking whether your idea is good. They\'re asking why it couldn\'t have worked five years ago, and why it won\'t be too late in two.',
+      'A strong "why now" names one specific shift (a cost that collapsed, a behaviour that flipped, a rule that changed) and shows your product rides it.',
+      'Weak answers describe market size or say "AI is big". Strong answers are a before-and-after.'],
+    diagram:[{label:'Then',text:'One-on-one tutoring cost $60 an hour, so personal teaching was for the few.'},{label:'The shift',text:'Frontier models can hold a Socratic conversation for cents.'},{label:'Now',text:'A personal tutor for every founder, any topic, any hour.'}],
+    check:{question:'Which is the strongest "why now"?',options:['The e-learning market is $400B and growing 14% a year.','Model costs fell 100× in two years, so a tutoring session now costs cents instead of $60.','Everyone is talking about AI right now.','We have a great team that has shipped before.'],answer:1,why:'It names one concrete shift with a before and after. The others are market size, hype and team: true, maybe, but not "why now".'}},
+  spot:{title:'Is it a real "why now"?',questions:[
+    {question:'"Remote work made every team distributed in 2020, so async review went from nice-to-have to daily."',options:['Strong: names a shift','Weak: just market size','Weak: hype','Weak: about the team'],answer:0,why:'A dated shift in behaviour, tied to why the product is suddenly needed.'},
+    {question:'"Cybersecurity spending will reach $300B by 2028."',options:['Strong: names a shift','Weak: just market size','Weak: hype','Weak: about the team'],answer:1,why:'Big number, but nothing changed that makes your product possible or urgent today.'},
+    {question:'"Generative AI is the biggest platform shift since mobile."',options:['Strong: names a shift','Weak: just market size','Weak: hype','Weak: about the team'],answer:2,why:'Every startup can say this. Which specific thing changed for your customer?'}]},
+  roleplay:{persona:'Maya',role:'Seed partner, skeptical',setup:'Maya has 20 minutes and has seen six AI tutoring pitches this month.',
+    opening:'Okay, I\'ve seen a lot of AI tutors lately. Why is now the moment for Brainica, and why won\'t OpenAI just build this?',
+    rubric:['Names one specific shift','Ties the shift to the customer','Handles "a big lab will do it"','Each answer under 60 seconds']},
+  real:{task:'Write the "why now" slide for your deck: a headline and up to three lines underneath.',
+    rubric:['Headline states the shift, not the market','Has a clear before and after','Specific to your customer','A stranger gets it in 10 seconds']},
+};
+const SCRIPTED_MAYA = [
+  'Cheaper models, sure. But cheap for you means cheap for everyone. What do you have in 18 months that a copycat with the same API doesn\'t?',
+  'Hm. And the founder who\'d pay for this: what are they doing today instead, and why does that break now?',
+  'Okay, that\'s sharper. Last one: give me the whole thing in one breath, like you would in the first minute of the meeting.',
+  'Good. I\'d take a second meeting. Wrap up when you\'re ready.',
+];
+const SNACK_BANK = {
+  'term-sheets':{question:'A 1× non-participating liquidation preference means…',options:['Investors get their money back first, or convert to common, whichever is larger','Investors get 1× back and then also share the rest','Founders get paid before investors','Investors can force a sale after a year'],answer:0,why:'Non-participating: they pick one, the 1× back or their ownership share. Not both.'},
+  'decisions':{question:'A "two-way door" decision should usually be made…',options:['Fast, by whoever is closest to it','Slowly, once all the data is in','Only by the CEO','By a team vote'],answer:0,why:'It\'s reversible, so the cost of being slow beats the cost of being wrong.'},
+  'claude-code':{question:'Where does Claude Code read a project\'s standing instructions from?',options:['CLAUDE.md in the repo','A .clauderc file','package.json','Only the README'],answer:0,why:'CLAUDE.md files are loaded into context at the start of each session.'},
+  'pricing':{question:'For a new B2B tool, the safest first pricing move is usually…',options:['Charge from day one and raise it until people push back','Free until product-market fit','Match the cheapest competitor','Price by cost plus 20%'],answer:0,why:'Willingness to pay is signal. Free hides it.'},
+  'github':{question:'You opened a pull request and want to update it. You…',options:['Push more commits to the same branch','Open a new pull request','Edit files on main','Close and reopen it'],answer:0,why:'A PR tracks a branch; new commits on that branch show up in it.'},
+};
+
+/* ---------------- router ---------------- */
+let SESSION = null;     // the active learning session
+let TUTOR = [];         // ask-the-tutor log for the current card
+let editPath = false;
+window.addEventListener('hashchange', render);
+function render(){
+  const [r, a, b] = location.hash.replace(/^#\/?/,'').split('/');
+  $('#layer').innerHTML = '';
+  window.scrollTo(0,0);
+  if(r==='topic' && node(a)) { renderHome(); renderPanel(node(a)); return; }
+  if(r==='start' && node(a)) return renderStart(node(a), b||'deep');
+  if(r==='learn' && SESSION) return renderCard();
+  if(r==='levelup' && SESSION) return renderLevelUp();
+  if(r==='end' && SESSION) return renderEnd();
+  if(r==='doc') return renderDoc();
+  if(r==='week') return renderWeek();
+  if(r==='snack'){ SNACK=null; return renderSnack(); }
+  renderHome();
+}
+
+function topbar(){
+  const m = MODELS.find(m=>m.id===getModel());
+  return `<div class="top">
+    <a href="#/" class="wordmark" style="text-decoration:none;color:inherit"><i></i>brainica</a>
+    <div class="nav">
+      <a href="#/">Map</a><a href="#/doc">Learn from my doc</a><a href="#/week">Week</a><a href="#/snack">Snack</a>
+      <span class="chip y">🔥 ${S.streak.weeks}-week streak</span>
+      <button data-act="settings" class="keychip ${live()?'on':''}">${live()? 'Live · '+h(m?m.label.split(' (')[0].replace('Claude ',''):'') : 'Demo mode · add key'}</button>
+    </div></div>`;
+}
+
+/* ---------------- H1 home ---------------- */
+function renderHome(){
+  const path = pathNodes();
+  const deepNode = path[0], sessNode = path[1] || path[0];
+  const fading = S.nodes.filter(n=>n.fading);
+  const nextSub = n => (n?.subskills.find(s=>s.level===0 || s.level==null) || {}).name;
+  $('#app').innerHTML = topbar() + `<div class="wrap">
+    <div class="hero">
+      <div><h1 class="display rise">How much time<br>do you have?</h1></div>
+      <p class="tutorline rise" style="max-width:430px">${deepNode? `Your path says <b>${h(deepNode.name)}</b> is next.${fading.length?` And ${h(fading.map(n=>n.name).join(' and '))} ${fading.length>1?'are':'is'} starting to fade.`:''}` : 'Add something you want to learn below, then put it on your path.'}</p>
+    </div>
+    <div class="times">
+      <button class="time deep" data-act="start" data-id="${deepNode?.id||''}" data-mode="deep" ${deepNode?'':'disabled'}>
+        <span class="mono">Deep block · 60 min</span>
+        <span class="big">${h(deepNode?.name||'Nothing on your path')}</span>
+        <span class="sub">${deepNode? `4 chapters: watch, spot it, role-play, do it for real.${nextSub(deepNode)?' Focus: '+h(nextSub(deepNode))+'.':''}`:''}</span>
+        <span class="go">Start the block →</span></button>
+      <button class="time" data-act="start" data-id="${sessNode?.id||''}" data-mode="session" ${sessNode?'':'disabled'}>
+        <span class="mono">Session · 15 min</span>
+        <span class="big">${h(sessNode?.name||'—')}</span>
+        <span class="sub">One idea, then a quick check.</span>
+        <span class="go">Start →</span></button>
+      <a class="time" href="#/snack" style="text-decoration:none;color:inherit">
+        <span class="mono">Snack · 3 min</span>
+        <span class="big">Re-ink 3</span>
+        <span class="sub">Quick review on your phone. Keeps things from fading.</span>
+        <span class="go">Open snack →</span></a>
+    </div>
+    <div class="maphead">
+      <form class="addbar" data-form="add"><input name="q" placeholder="What do you want to learn? e.g. “how SAFEs work”" autocomplete="off"><button class="btn sm" type="submit">Add to map</button></form>
+      <div style="display:flex;gap:14px;align-items:center">
+        ${editPath?'<span class="mono">Tap topics to add/remove from your path</span>':''}
+        <button class="btn ${editPath?'':'ghost'} sm" data-act="editpath">${editPath?'Done editing':'Edit path'}</button>
+      </div>
+    </div>
+    <div class="map ${editPath?'editing':''}">
+      ${AREAS.filter(a=>a.id!=='other' || S.nodes.some(n=>n.area==='other')).map(a=>`
+        <div class="area bg-${a.color}"><h3><i class="dot-${a.color}"></i>${h(a.name)}</h3>
+          ${S.nodes.filter(n=>n.area===a.id).map(n=>`
+            <button class="node ${n.fading?'fading':''} ${n.level==null?'unplaced':''} ${n.path?'onpath':''}" data-act="node" data-id="${n.id}" title="${n.needs?'Needs '+h(n.needs):''}">
+              ${n.path?`<span class="pathno">${n.path}</span>`:''}<span class="nm">${h(n.name)}</span>${lvlBar(n.level)}</button>`).join('')}
+        </div>`).join('')}
+    </div>
+    <div class="legend">
+      <span><span class="pathno" style="width:18px;height:18px;font-size:10px">1</span> your path, in order</span>
+      <span>${lvlBar(3)} level 0–5</span>
+      <span><span class="lvl q">?</span> not placed yet</span>
+      <span><span class="node fading" style="padding:2px 8px;font-size:12px;width:auto">dashed</span> fading, review soon</span>
+    </div>
+  </div>`;
+}
+
+/* ---------------- H2 topic panel ---------------- */
+function renderPanel(n){
+  const a = areaOf(n);
+  const next = n.subskills.find(s=>s.level===0) || n.subskills.find(s=>s.level==null);
+  $('#layer').innerHTML = `<div class="scrim" data-act="closepanel"></div><aside class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="display:flex;align-items:center;gap:8px"><span class="dot-${a.color}" style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.3px solid var(--ink)"></span>${h(a.name)}</span><button class="linkbtn" data-act="closepanel">Close ✕</button></div>
+    <h2 class="display" style="margin:14px 0 6px">${h(n.name)}</h2>
+    <p class="muted" style="margin-bottom:14px">${n.level==null?'Not placed yet. Your first session places you.':'Level '+n.level+' of 5'}${n.needs?' · needs '+h(n.needs):''}${n.fading?' · fading':''}</p>
+    ${bar5(n.level||0)}
+    <div class="mono" style="margin:28px 0 4px">Subskills</div>
+    ${n.subskills.length? n.subskills.map(s=>`<div class="subrow"><span class="nm">${h(s.name)}</span>${s===next?'<span class="tag next">next</span>':''}${lvlBar(s.level)}</div>`).join('') : '<p class="muted" style="padding:10px 0">Subskills appear after your first session.</p>'}
+    <div style="display:flex;gap:10px;margin:26px 0;flex-wrap:wrap">
+      <button class="btn" data-act="start" data-id="${n.id}" data-mode="deep">${next?`Practice “${h(next.name.toLowerCase())}” →`:'Start a deep block →'}</button>
+      <button class="btn ghost sm" data-act="start" data-id="${n.id}" data-mode="session">15-min session</button>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <button class="linkbtn" data-act="togglepath" data-id="${n.id}">${n.path?'Remove from path':'Add to path'}</button>
+      ${n.path&&n.path>1?`<button class="linkbtn" data-act="pathup" data-id="${n.id}">Move up the path</button>`:''}
+      <button class="linkbtn" data-act="removenode" data-id="${n.id}">Remove from map</button>
+    </div>
+    <div class="mono" style="margin:30px 0 4px">What I saw</div>
+    ${n.evidence.length? n.evidence.map(e=>`<div class="evi"><span class="mono">${h(e.date)}</span>${h(e.text)}</div>`).join('') : '<p class="muted" style="padding:10px 0">Nothing yet. Evidence shows up here as you practise.</p>'}
+  </aside>`;
+}
+
+/* ---------------- H3 session start ---------------- */
+async function getPlan(n){
+  if(S.plans[n.id]) return S.plans[n.id];
+  if(n.id==='pitch') return SCRIPTED_PLAN;
+  if(!live()) return null;
+  const known = n.subskills.map(s=>`${s.name} (level ${s.level??'?'})`).join(', ');
+  const plan = await claude({
+    effort:'medium', max_tokens:16000,
+    system:`You design one learning session for Brainica, a Socratic tutor for a startup founder. Everything must be concrete and applied to a founder's real work. Short sentences, no fluff.`,
+    messages:[{role:'user',content:`Topic: ${n.name} (area: ${areaOf(n).name}). Current level ${n.level??'unplaced'} of 5.${known?' Known subskills: '+known+'.':''}\nPick the single most useful next subskill and build the session.`}],
+    schema:PLAN_SCHEMA,
+  });
+  S.plans[n.id] = plan; save();
+  return plan;
+}
+async function renderStart(n, mode){
+  $('#app').innerHTML = topbar()+`<div class="wrap" style="max-width:820px"><div class="thinking" style="margin-top:60px"><span class="spin"></span> Building your ${mode==='deep'?'deep block':'session'} on ${h(n.name)}…</div></div>`;
+  let plan;
+  try{ plan = await getPlan(n); }catch(e){ apiError(e); }
+  if(!plan){
+    $('#app').innerHTML = topbar()+`<div class="wrap" style="max-width:820px"><h2 class="display" style="margin-top:40px">${h(n.name)} needs your key.</h2>
+      <p class="tutorline" style="margin:16px 0 26px">In demo mode only <b>Pitch narrative</b> has a scripted session. Add your Claude API key and Brainica will build a session for any topic.</p>
+      <div style="display:flex;gap:12px"><button class="btn" data-act="settings">Add API key</button><button class="btn ghost" data-act="start" data-id="pitch" data-mode="${mode}">Try Pitch narrative</button></div></div>`;
+    return;
+  }
+  let sub = n.subskills.find(s=>s.name.toLowerCase()===plan.subskill.toLowerCase());
+  const from = sub? (sub.level??0) : 0;
+  const chapters = mode==='deep'
+    ? [['Watch','A short clip, then the core idea',12],['Spot it','Tell strong from weak, fast',15],['Role-play',`${plan.roleplay.persona}, ${plan.roleplay.role.toLowerCase()}`,15],['Do it for real',plan.real.task,18]]
+    : [['Learn','The core idea and a check',8],['Spot it','Tell strong from weak, fast',7]];
+  const target = Math.min(5, from + (mode==='deep'?2:1));
+  $('#app').innerHTML = topbar()+`<div class="wrap" style="max-width:820px">
+    <span class="mono">${mode==='deep'?'Deep block · 60 min':'Session · 15 min'} · ${h(n.name)}</span>
+    <h1 class="display rise" style="margin:12px 0 10px">${h(plan.title)}</h1>
+    <p class="tutorline">Goal: <b>${h(plan.subskill)} ${from} → ${target}</b>. ${mode==='deep'?'About 15 minutes a chapter. Stop any time; progress saves at each chapter.':'Two short chapters.'}</p>
+    <div class="chapters">${chapters.map((c,i)=>`<div class="chap ${i===chapters.length-1&&mode==='deep'?'last':''}"><span class="n">${i+1}</span><span class="t">${h(c[0])}<span class="k">${h(c[1])}</span></span><span class="mono">${c[2]} min</span></div>`).join('')}</div>
+    <div style="display:flex;gap:16px;align-items:center"><button class="btn" data-act="begin" data-id="${n.id}" data-mode="${mode}">Begin chapter 1 →</button><a class="linkbtn" href="#/">Not now</a>
+    ${S.plans[n.id]?`<button class="linkbtn" data-act="regen" data-id="${n.id}" data-mode="${mode}">Regenerate</button>`:''}</div>
+  </div>`;
+  STARTCTX = {n, plan, mode, from, target};
+}
+let STARTCTX = null;
+
+function beginSession(){
+  const {n, plan, mode, from} = STARTCTX;
+  const fadingNode = S.nodes.find(x=>x.fading && x.id!==n.id);
+  const steps = mode==='deep'
+    ? [{k:'video',ch:0},{k:'explainer',ch:0},...(fadingNode?[{k:'surprise',ch:1,nid:fadingNode.id}]:[]),{k:'spot',ch:1},{k:'roleplay',ch:2},{k:'real',ch:3}]
+    : [{k:'explainer',ch:0},...(fadingNode?[{k:'surprise',ch:1,nid:fadingNode.id}]:[]),{k:'spot',ch:1}];
+  SESSION = {nid:n.id, plan, mode, from, steps, i:0, chapters: mode==='deep'?4:2, mins: mode==='deep'?[12,15,15,18]:[8,7],
+    started:Date.now(), checks:[], spot:{}, chat:[], rpGrade:null, realGrade:null, realText:'', reinked:[], slipped:[], ans:{}};
+  TUTOR = [];
+  go('#/learn/'+Date.now());
+}
+
+/* ---------------- card frame + cards ---------------- */
+function renderCard(){
+  const s = SESSION, st = s.steps[s.i], n = node(s.nid);
+  if(!st) return finishSession();
+  const mleft = s.mins.slice(st.ch).reduce((a,b)=>a+b,0);
+  const body = ({video:cardVideo, explainer:cardExplainer, surprise:cardSurprise, spot:cardSpot, roleplay:cardRoleplay, real:cardReal})[st.k](s, st);
+  $('#app').innerHTML = `<div class="frame">
+    <div class="ftop">
+      <span class="mono">${h(n.name)} › ${h(s.plan.subskill)}</span>
+      <div style="display:flex;align-items:center;gap:14px"><span style="font-weight:600;font-size:14px">Chapter ${st.ch+1} of ${s.chapters}</span>
+        <span class="pills">${Array.from({length:s.chapters},(_,i)=>`<b class="${i<st.ch?'done':i===st.ch?'cur':''}"></b>`).join('')}</span></div>
+      <div style="display:flex;align-items:center;gap:18px"><span class="mono">~${mleft} min left</span><button class="linkbtn" data-act="endsession">End ✕</button></div>
+    </div>
+    <div class="fbody">${body}</div>
+    <div class="askbar">
+      <div class="tutorlog" id="tutorlog">${tutorLogHTML()}</div>
+      <form class="askin" data-form="ask">
+        <div class="askbox"><input name="q" placeholder="Ask the tutor anything about this card…" autocomplete="off"><button class="btn sm" type="submit">Ask</button></div>
+        <button type="button" class="btn ghost sm" data-act="idk">I don't know</button>
+        <button type="button" class="btn ghost sm" data-act="nudge">Give me a nudge</button>
+      </form>
+    </div></div>`;
+  const chat = $('.chat'); if(chat) chat.scrollTop = chat.scrollHeight;
+  if(s._anim!==s.i){ s._anim=s.i; $('.card')?.classList.add('rise'); }
+}
+function tutorLogHTML(){
+  return TUTOR.map((t,i)=> t.me ? `<div class="tl me">${h(t.text)}</div>`
+    : `<div class="tl">${i===TUTOR.length-1?'<button class="x" data-act="cleartutor">hide ✕</button>':''}<span class="mono">Tutor</span>${t.loading?'<span class="spin"></span>':h(t.text)}</div>`).join('');
+}
+function cardContext(){
+  const s = SESSION, st = s.steps[s.i], p = s.plan;
+  const parts = {
+    video:`Video card: "${p.video.title}". Watch for: ${p.video.watchFor}. One-minute version: ${p.video.oneMin}`,
+    explainer:`Explainer card "${p.explainer.heading}": ${p.explainer.paragraphs.join(' ')} Check question: ${p.explainer.check.question} Options: ${p.explainer.check.options.join(' | ')}`,
+    surprise:`Surprise review card on ${node(st.nid)?.name}.`,
+    spot:`"Spot it" card: ${p.spot.questions.map(q=>q.question).join(' / ')}`,
+    roleplay:`Role-play with ${p.roleplay.persona} (${p.roleplay.role}). Setup: ${p.roleplay.setup}. Graded on: ${p.roleplay.rubric.join('; ')}. Transcript so far: ${s.chat.map(m=>(m.me?'Learner: ':p.roleplay.persona+': ')+m.text).join(' | ')}`,
+    real:`"Do it for real" task: ${p.real.task} Rubric: ${p.real.rubric.join('; ')}. Learner draft so far: ${s.realText||'(empty)'}`,
+  };
+  return `Topic: ${node(s.nid).name} › ${p.subskill}. Session goal: ${p.goal}.\nCurrent card: ${parts[st.k]}`;
+}
+async function askTutor(text, kind){
+  const s = SESSION;
+  TUTOR.push({me:true, text}); TUTOR.push({loading:true});
+  $('#tutorlog').innerHTML = tutorLogHTML();
+  try{
+    const history = TUTOR.filter(t=>!t.loading).map(t=>({role:t.me?'user':'assistant', content:t.text}));
+    const reply = live()
+      ? await claude({system: TUTOR_SYSTEM+'\n\n'+cardContext(), messages: history, effort:'low', max_tokens:4000})
+      : demoTutor(kind);
+    TUTOR[TUTOR.length-1] = {text:reply};
+  }catch(e){ TUTOR.pop(); TUTOR.pop(); apiError(e); }
+  $('#tutorlog').innerHTML = tutorLogHTML();
+  const tl = $('#tutorlog'); tl.scrollTop = tl.scrollHeight;
+}
+function demoTutor(kind){
+  if(kind==='nudge') return 'Look for the sentence that has a "before" and an "after" hiding in it. Which option describes something that changed?';
+  if(kind==='idk') return 'Fair. Try it this way: a year ago, what was too expensive, too slow, or not allowed? What made it possible today? That change is your "why now". What changed for your customer?';
+  return 'I\'m in demo mode, so I can only give canned hints. Add your Claude API key in Settings and I\'ll answer anything about this card.';
+}
+
+function mcqHTML(q, key, answered){
+  const a = answered;
+  return `<div class="q"><div class="qq">${h(q.question)}</div>
+    ${q.options.map((o,i)=>`<button class="opt ${a!=null? (i===q.answer?'right':(i===a?'wrong':'')) :''}" data-act="answer" data-key="${key}" data-i="${i}" ${a!=null?'disabled':''}>${h(o)}</button>`).join('')}
+    ${a!=null?`<div class="why"><b>${a===q.answer?'Yes.':'Not quite.'}</b> ${h(q.why)}</div>`:''}</div>`;
+}
+
+function cardVideo(s){
+  const v = s.plan.video; const showRead = s.ans.read;
+  return `<div class="card"><span class="mono kind">Video · chapter 1</span><h2>${h(v.title)}</h2>
+    <div class="player"><a class="play" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.search)}" target="_blank" rel="noopener">▶</a>
+      <span style="font-size:14px;color:#CFCFC8">Opens a YouTube search for this clip. Hand-picked clips come later.</span>
+      <div class="clip"><span>${h(v.clip||'Pick a 4-minute clip')}</span><span>HackerTube → YouTube</span></div></div>
+    <div class="watchfor"><span class="mono" style="color:var(--ink)">Watch for</span><div style="font-size:17px;font-weight:600;margin-top:4px">${h(v.watchFor)}</div></div>
+    ${showRead?`<div class="prose" style="margin-top:20px"><p>${h(v.oneMin)}</p></div>`:''}
+    <div class="cardfoot"><button class="linkbtn" data-act="toggleread">${showRead?'Hide the 1-min version':'Read the 1-min version instead'}</button><button class="btn" data-act="next">I watched it →</button></div></div>`;
+}
+function cardExplainer(s){
+  const e = s.plan.explainer; const show = s.ans.checkShown; const a = s.ans.ex;
+  return `<div class="card"><span class="mono kind">Explainer</span><h2>${h(e.heading)}</h2>
+    <div class="prose">${e.paragraphs.map(p=>`<p>${h(p)}</p>`).join('')}</div>
+    <div class="diagram">${e.diagram.slice(0,3).map((d,i)=>`${i?'<span class="arr">→</span>':''}<div class="box ${i===1?'mid':''}"><span class="mono">${h(d.label)}</span>${h(d.text)}</div>`).join('')}</div>
+    ${show? mcqHTML(e.check,'ex',a) : ''}
+    <div class="cardfoot"><span></span>${!show?'<button class="btn" data-act="showcheck">Got it, check me →</button>': a!=null?'<button class="btn" data-act="next">Next →</button>':''}</div></div>`;
+}
+function cardSurprise(s, st){
+  const n = node(st.nid); if(!s.ans.surpriseQ && SNACK_BANK[n.id]) s.ans.surpriseQ = SNACK_BANK[n.id];
+  const q = s.ans.surpriseQ; const a = s.ans.surprise;
+  if(!q){ if(!s.ans.surpriseLoading){ s.ans.surpriseLoading=true; setTimeout(()=>loadSurprise(n)); } return `<div class="card"><span class="mono kind">Surprise review · ${h(n.name)}</span><div class="thinking"><span class="spin"></span> Pulling a quick question on ${h(n.name)}…</div></div>`; }
+  return `<div class="card"><span class="mono kind">Surprise review · ${h(n.name)} is fading</span><h2>Quick one before we go on.</h2>
+    ${mcqHTML(q,'surprise',a)}
+    <div class="cardfoot"><span class="muted" style="font-size:14px">${a!=null?(a===q.answer?'Re-inked. '+h(n.name)+' won\'t fade for a while.':h(n.name)+' needs another look soon.'):'One question. Ten seconds.'}</span>${a!=null?'<button class="btn" data-act="next">On to chapter 2 →</button>':''}</div></div>`;
+}
+async function loadSurprise(n){
+  let q = SNACK_BANK[n.id];
+  if(!q){
+    try{ q = live()? (await snackQuestions([n]))[0] : {question:`Name one thing you remember about ${n.name}.`,options:['I remember it well','Somewhat','Not really'],answer:0,why:'Add your API key for real review questions.'}; }
+    catch(e){ apiError(e); q = {question:`How well do you remember ${n.name}?`,options:['Well','Somewhat','Not really'],answer:0,why:'Couldn\'t load a question.'}; }
+  }
+  SESSION.ans.surpriseQ = q; renderCard();
+}
+function cardSpot(s){
+  const sp = s.plan.spot; const qs = sp.questions.slice(0,3);
+  const all = qs.every((_,i)=>s.spot[i]!=null);
+  return `<div class="card"><span class="mono kind">Spot it</span><h2>${h(sp.title)}</h2>
+    ${qs.map((q,i)=>mcqHTML(q,'spot'+i,s.spot[i])).join('')}
+    <div class="cardfoot"><span class="muted">${Object.keys(s.spot).length} of ${qs.length} answered</span>${all?`<button class="btn" data-act="next">${s.mode==='deep'?'On to the role-play →':'Finish →'}</button>`:''}</div></div>`;
+}
+function cardRoleplay(s){
+  const r = s.plan.roleplay;
+  if(!s.chat.length) s.chat.push({text:r.opening});
+  const g = s.rpGrade;
+  return `<div class="card" style="max-width:920px"><span class="mono kind">Role-play</span>
+    <div class="rp"><div>
+      <div class="persona"><div class="av">${h(r.persona[0])}</div><div><div style="font-weight:700;font-size:18px">${h(r.persona)}</div><div class="muted" style="font-size:14px">${h(r.role)} · ${h(r.setup)}</div></div></div>
+      <div class="chat">${s.chat.map(m=>`<div class="msg ${m.me?'me':'them'}">${m.loading?'<span class="spin"></span>':h(m.text)}</div>`).join('')}</div>
+      ${g? verdictHTML(g) : `<form data-form="rp" style="margin-top:12px"><textarea class="ta" name="t" placeholder="Answer ${h(r.persona)} like you would in the room…"></textarea>
+        <div class="cardfoot" style="margin-top:12px"><button type="button" class="linkbtn" data-act="rpgrade" ${s.chat.filter(m=>m.me).length?'':'disabled'}>Wrap up and grade me</button><button class="btn" type="submit">Send</button></div></form>`}
+      ${g?`<div class="cardfoot"><button class="linkbtn" data-act="rpretry">Try the conversation again</button><button class="btn" data-act="next">On to “do it for real” →</button></div>`:''}
+    </div>
+    <div class="rubric"><span class="mono">Graded on</span><ul style="margin-top:8px">${r.rubric.map(x=>`<li>${h(x)}</li>`).join('')}</ul></div></div></div>`;
+}
+function verdictHTML(g){
+  return `<div class="verdict"><div class="vh"><span class="mono" style="color:var(--ink)">Separate grader · ${g.sample?'sample (add key for a real grade)':'graded by Claude'}</span><span class="badge ${g.verdict}">${g.verdict.toUpperCase()}</span></div>
+    ${g.rows.map(r=>`<div class="vrow"><span class="badge ${r.verdict}">${r.verdict.toUpperCase()}</span><div><b>${h(r.criterion)}</b><div class="muted">${h(r.note)}</div></div></div>`).join('')}
+    <div class="vsum">${h(g.summary)}</div></div>`;
+}
+function cardReal(s){
+  const r = s.plan.real, g = s.realGrade;
+  return `<div class="card"><span class="mono kind">Do it for real · chapter 4</span><h2>${h(r.task)}</h2>
+    <p class="muted" style="margin-bottom:14px">This one goes into your actual work. A separate grader checks it against the rubric, not the tutor.</p>
+    <div class="rubric" style="margin-bottom:16px"><span class="mono">Rubric</span><ul style="margin-top:8px">${r.rubric.map(x=>`<li>${h(x)}</li>`).join('')}</ul></div>
+    <form data-form="real"><textarea class="ta" name="t" rows="7" placeholder="Write it here…">${h(s.realText)}</textarea>
+    ${g? verdictHTML(g) : ''}
+    <div class="cardfoot">${g? `<button class="btn ghost" type="submit">Revise and resubmit</button><button class="btn" type="button" data-act="next">Finish the block →</button>` : `<span></span><button class="btn" type="submit">Submit for grading</button>`}</div></form></div>`;
+}
+
+function sampleGrade(rubric){
+  return {sample:true, verdict:'close', rows:rubric.map((c,i)=>({criterion:c, verdict:i===2?'close':'pass', note:i===2?'Sample note: this is where a real grader would quote you and suggest a fix.':'Sample note: looks met.'})), summary:'This is a sample grade so you can see the layout. Add your Claude API key in Settings for a real one.'};
+}
+
+/* ---------------- session end, level-up ---------------- */
+function finishSession(early){
+  const s = SESSION, n = node(s.nid);
+  if(s.done) return go('#/levelup');
+  const exOK = s.ans.ex!=null && s.ans.ex===s.plan.explainer.check.answer;
+  const spotOK = s.plan.spot.questions.slice(0,3).filter((q,i)=>s.spot[i]===q.answer).length;
+  let gain = 0;
+  if(exOK && spotOK>=2) gain++;
+  if(s.mode==='deep'){ if(s.realGrade && !s.realGrade.sample && s.realGrade.verdict==='pass') gain++; else if(s.realGrade?.sample && spotOK===3) gain++; }
+  if(early) gain = Math.min(gain,1);
+  let sub = n.subskills.find(x=>x.name.toLowerCase()===s.plan.subskill.toLowerCase());
+  if(!sub){ sub = {name:s.plan.subskill, level:n.level??0}; n.subskills.push(sub); }
+  const subFrom = sub.level??0, nodeFrom = n.level??0;
+  sub.level = Math.min(5, subFrom + gain);
+  recomputeLevel(n); if(n.level==null) n.level = sub.level;
+  n.fading = false;
+  const mins = Math.max(1, Math.round((Date.now()-s.started)/60000));
+  n.evidence.unshift({date:today(), text:`${s.mode==='deep'?'Deep block':'Session'}: explainer check ${exOK?'right':'missed'}, spotted ${spotOK}/3${s.realGrade?`, real task graded ${s.realGrade.verdict}${s.realGrade.sample?' (sample)':''}`:''}. ${s.plan.subskill} ${subFrom} → ${sub.level}.`});
+  if(!early){ S.streak.thisWeek++; if(S.streak.thisWeek===S.streak.goal) S.streak.weeks++; }
+  S.log.push({date:Date.now(), nid:n.id, mins, mode:s.mode});
+  Object.assign(s,{done:true, gain, subFrom, subTo:sub.level, nodeFrom, nodeTo:n.level, mins});
+  save();
+  go(gain>0? '#/levelup' : '#/end');
+}
+function renderLevelUp(){
+  const s = SESSION, n = node(s.nid);
+  if(!s.gain) return go('#/end');
+  const colors = ['var(--pink)','var(--blue)','var(--green)','var(--paper)'];
+  $('#app').innerHTML = `<div class="levelup">
+    ${Array.from({length:18},(_,i)=>`<span class="confetti" style="left:${5+i*5.2}%;top:${20+((i*37)%60)}%;background:${colors[i%4]};animation-delay:${(i%6)*.12}s"></span>`).join('')}
+    <span class="mono" style="color:var(--ink)">${h(n.name)} › ${h(s.plan.subskill)}</span>
+    <div class="from">${s.subFrom} → ${s.subTo}</div>
+    <h1>You can ${h(s.plan.goal.replace(/\.$/,''))}.</h1>
+    ${bar5(s.subTo, s.subFrom)}
+    <p class="tutorline" style="max-width:600px;margin:10px 0 30px">${s.realGrade&&!s.realGrade.sample?'The grader passed your real work. That\'s the evidence.':'You got the check right and spotted the pattern. That\'s the evidence.'}</p>
+    <button class="btn" data-act="goend">Continue →</button></div>`;
+}
+function renderEnd(){
+  const s = SESSION, n = node(s.nid);
+  const st = S.streak;
+  const reink = [...new Set(s.reinked)].map(id=>node(id)?.name).filter(Boolean);
+  const slipped = [...new Set(s.slipped)].map(id=>node(id)?.name).filter(Boolean);
+  $('#app').innerHTML = topbar()+`<div class="wrap" style="max-width:980px">
+    <span class="mono">Session complete</span>
+    <h1 class="display rise" style="margin:12px 0">${s.mins} minute${s.mins>1?'s':''}. ${s.gain?(s.gain===1?'One level.':'Two levels.'):'Groundwork laid.'}${slipped.length?'':' Nothing slipped.'}</h1>
+    <div class="stats">
+      <div class="stat"><span class="mono">Moved</span>
+        <div class="mv"><span>${h(s.plan.subskill)}</span><span>${s.subFrom} → ${s.subTo}</span></div>
+        <div class="mv"><span>${h(n.name)}</span><span>${s.nodeFrom} → ${s.nodeTo}</span></div></div>
+      <div class="stat"><span class="mono">Re-inked</span>${reink.length? reink.map(r=>`<div class="mv"><span>${h(r)}</span><span>✓</span></div>`).join(''):'<p class="muted">No review this time.</p>'}
+        ${slipped.map(r=>`<div class="mv"><span>${h(r)}</span><span class="muted">still fading</span></div>`).join('')}</div>
+      <div class="stat"><span class="mono">This week</span><div style="font-size:40px;font-weight:800;letter-spacing:-.04em">${Math.min(st.thisWeek,st.goal)} of ${st.goal}</div><p class="muted">Streak: ${st.weeks} weeks</p></div>
+    </div>
+    <button class="btn" data-act="home">Back to my map →</button></div>`;
+}
+
+/* ---------------- H4 learn from my doc ---------------- */
+let DOC = {tab:'doc', found:null, off:{}, busy:false, name:''};
+function renderDoc(){
+  const d = DOC;
+  $('#app').innerHTML = topbar()+`<div class="wrap" style="max-width:980px">
+    <h1 class="display rise">What should I learn<br>from this?</h1>
+    <p class="tutorline" style="margin-top:12px">Give me something you're working on. I'll pull out the skills it needs and put them on your map.</p>
+    <div class="tabs"><button class="${d.tab==='type'?'on':''}" data-act="doctab" data-t="type">Type it</button><button class="${d.tab==='doc'?'on':''}" data-act="doctab" data-t="doc">From a doc</button><button disabled title="Mic comes later">Say it</button></div>
+    <div class="drop">
+      ${d.tab==='doc'?`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><label class="btn ghost sm" style="cursor:pointer">Choose a file<input type="file" id="docfile" accept=".pdf,.txt,.md,.markdown,.csv" hidden></label><span class="muted" style="font-size:14px">${d.name?h(d.name):'PDF, Markdown or text. Or paste below.'}</span></div>`:''}
+      <textarea class="ta" id="doctext" rows="${d.tab==='type'?4:7}" placeholder="${d.tab==='type'?'e.g. I need to run our seed raise in January and I\'ve never negotiated a term sheet.':'Paste a memo, a job spec, meeting notes…'}"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="muted" style="font-size:13px">${live()?'Read by Claude with your key. Nothing is stored on a server.':'Demo mode: shows sample topics. Add a key to read your own doc.'}</span>
+      <button class="btn" data-act="extract" ${d.busy?'disabled':''}>${d.busy?'<span class="spin"></span> Reading…':'Find what to learn →'}</button></div>
+    </div>
+    ${d.found? `<div class="mono" style="margin-top:28px">Found ${d.found.length} · tap to skip any</div>
+      <div class="found">${d.found.map((t,i)=>{const a=AREAS.find(x=>x.id===t.area)||AREAS[4]; return `<button class="sticker bg-${a.color} ${d.off[i]?'off':''}" data-act="togglefound" data-i="${i}"><div><b>${h(t.name)}</b> <span class="mono" style="font-size:10px">${h(t.where)}</span><div class="w">${h(t.why)}</div></div></button>`;}).join('')}</div>
+      <button class="btn" data-act="addfound">Add ${d.found.filter((_,i)=>!d.off[i]).length} to my map →</button>` : ''}
+  </div>`;
+  const f = $('#docfile'); if(f) f.onchange = ()=>{ DOC.file = f.files[0]; DOC.name = f.files[0]?.name||''; const keep=$('#doctext').value; renderDoc(); $('#doctext').value=keep; };
+}
+async function extractTopics(){
+  const text = $('#doctext')?.value.trim() || '';
+  const file = DOC.tab==='doc' ? DOC.file : null;
+  if(!text && !file) return toast('Paste some text or choose a file first.');
+  if(!live()){
+    DOC.found = [{name:'Liquidation preference',area:'fund',why:'Your memo assumes a 1× preference.',where:'p. 2'},{name:'Pro-rata rights',area:'fund',why:'Investors will ask for them.',where:'p. 3'},{name:'Board composition',area:'fund',why:'Section 4 proposes a 3-person board.',where:'p. 4'},{name:'Hiring plan',area:'other',why:'Use of funds is mostly people.',where:'p. 5'},{name:'Usage-based pricing',area:'sell',why:'Your revenue model depends on it.',where:'p. 6'}];
+    DOC.off={}; toast('Demo mode: these are sample topics.'); return renderDoc();
+  }
+  DOC.busy = true; renderDoc(); $('#doctext').value = text;
+  try{
+    const content = [];
+    if(file){
+      if(file.type==='application/pdf' || /\.pdf$/i.test(file.name)){
+        const b64 = await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=rej; r.readAsDataURL(file); });
+        content.push({type:'document', source:{type:'base64', media_type:'application/pdf', data:b64}});
+      } else content.push({type:'text', text:`FILE ${file.name}:\n`+await file.text()});
+    }
+    const existing = S.nodes.map(n=>n.name).join(', ');
+    content.push({type:'text', text:`${text?'LEARNER NOTE / TEXT:\n'+text+'\n\n':''}Already on their map: ${existing}.\nPull out 3-7 specific skills this learner needs to learn to do this work well. Skip anything already on the map. Areas: fund = Fundraising, ai = Building with AI, sell = Selling, mind = Mind, other = anything else.`});
+    const out = await claude({effort:'low', system:'You read a founder\'s document or note and find the concrete skills it requires. Be specific (e.g. "Pro-rata rights", not "Finance").', messages:[{role:'user',content}], schema:TOPICS_SCHEMA});
+    DOC.found = out.topics; DOC.off = {};
+  }catch(e){ apiError(e); }
+  DOC.busy = false; renderDoc(); $('#doctext').value = text;
+}
+function addTopics(list){
+  let added = 0;
+  list.forEach(t=>{ if(S.nodes.some(n=>n.name.toLowerCase()===t.name.toLowerCase())) return;
+    let id = slug(t.name); while(node(id)) id += '-2';
+    S.nodes.push({id,name:t.name,area:AREAS.some(a=>a.id===t.area)?t.area:'other',level:null,fading:false,path:null,subskills:[],evidence:[{date:today(),text:'Added: '+t.why}]}); added++; });
+  save(); return added;
+}
+
+/* ---------------- H5 week ---------------- */
+function renderWeek(){
+  const st = S.streak, placed = S.nodes.filter(n=>n.level!=null), fading = S.nodes.filter(n=>n.fading);
+  const kept = placed.length? Math.round(100*(placed.length-fading.length)/placed.length) : 100;
+  const hist = st.history.slice(0,-1).concat(['cur']);
+  $('#app').innerHTML = topbar()+`<div class="wrap" style="max-width:980px">
+    <span class="mono">Your week</span>
+    <h1 class="display rise" style="font-size:96px;margin:6px 0">${st.weeks} weeks.</h1>
+    <p class="tutorline">Goal: ${st.goal} real sessions a week. Snacks don't count. One freeze a month.</p>
+    <div class="weeks">${hist.map((w,i)=>`<div class="wk ${w}">${w==='cur'?`This week<br>${Math.min(st.thisWeek,st.goal)}/${st.goal}`:w==='freeze'?'FREEZE':w==='done'?'✓':''}</div>`).join('')}</div>
+    <div class="stats" style="grid-template-columns:1.2fr 1fr">
+      <div class="stat"><span class="mono">Nothing slipped</span><div style="font-size:56px;font-weight:800;letter-spacing:-.04em">${kept}%</div>
+        ${fading.length? fading.map(n=>`<div class="mv"><span>${h(n.name)}</span><span class="muted">fading</span></div>`).join('')+`<div style="margin-top:16px"><a class="btn sm" href="#/snack">3-min snack: re-ink ${fading.length>1?'them':'it'} →</a></div>` : '<p class="muted">Everything you know is fresh.</p>'}</div>
+      <div class="stat"><span class="mono">Recent</span>${S.log.slice(-5).reverse().map(l=>`<div class="mv"><span>${h(node(l.nid)?.name||'—')}</span><span class="muted">${l.mins} min · ${l.mode}</span></div>`).join('') || '<p class="muted">No sessions logged in this browser yet.</p>'}</div>
+    </div></div>`;
+}
+
+/* ---------------- P1/P2 phone snack ---------------- */
+let SNACK = null;
+async function snackQuestions(nodes){
+  const out = await claude({effort:'low', system:'You write quick spaced-repetition review questions for a startup founder. One question per topic, 4 options, one correct. Short.',
+    messages:[{role:'user',content:'Topics: '+nodes.map(n=>`${n.name} (level ${n.level??0})`).join('; ')}], schema:QS_SCHEMA});
+  return out.questions;
+}
+async function renderSnack(){
+  if(!SNACK){
+    let pool = S.nodes.filter(n=>n.fading);
+    pool = pool.concat(S.nodes.filter(n=>!n.fading && n.level!=null).sort((a,b)=>a.level-b.level)).slice(0,3);
+    SNACK = {nodes:pool, qs:[], i:0, res:[], finished:false};
+    const missing = pool.filter(n=>!SNACK_BANK[n.id]);
+    let gen = [];
+    if(missing.length && live()){
+      $('#app').innerHTML = `<div class="phonewrap"><div class="phone"><div class="thinking"><span class="spin"></span> Picking 3 things to re-ink…</div></div></div>`;
+      try{ gen = await snackQuestions(missing); }catch(e){ apiError(e); }
+    }
+    let gi = 0;
+    SNACK.qs = pool.map(n=> SNACK_BANK[n.id] || gen[gi++] || {question:`How solid is ${n.name} right now?`,options:['Solid','Shaky','Gone'],answer:0,why:'Add your API key for real review questions on any topic.'});
+  }
+  const sn = SNACK;
+  if(sn.finished){
+    const ok = sn.res.filter(r=>r.ok).length, bad = sn.res.length-ok;
+    $('#app').innerHTML = `<div class="phonewrap"><div class="phone" style="background:var(--yellow)">
+      <span class="mono" style="color:var(--ink)">Snack done</span>
+      <h1 class="display" style="font-size:42px;margin:14px 0 22px">Re-inked ${ok}.${bad?` ${bad===1?'One':bad} slipped.`:' Nothing slipped.'}</h1>
+      ${sn.res.map(r=>`<div class="snackrow" style="border-color:rgba(0,0,0,.12)"><span>${h(node(r.nid)?.name)}</span><span>${r.ok?'✓ re-inked':`${r.from} → ${r.to}`}</span></div>`).join('')}
+      <p class="serif" style="font-size:17px;line-height:1.5;margin-top:18px">${bad?'Slipped topics come back in your next session as a surprise card.':'See you next time.'}</p>
+      <div style="margin-top:auto;padding-top:24px"><button class="btn" style="width:100%;justify-content:center" data-act="snackdone">Done</button></div></div></div>`;
+    return;
+  }
+  const q = sn.qs[sn.i], n = sn.nodes[sn.i], a = sn.cur;
+  $('#app').innerHTML = `<div class="phonewrap"><div class="phone">
+    <div style="display:flex;justify-content:space-between;align-items:center"><a class="mono" href="#/" style="text-decoration:none">✕ Close</a><span class="mono">${sn.i+1} of ${sn.qs.length}</span></div>
+    <div class="pills" style="margin:14px 0 22px">${sn.qs.map((_,i)=>`<b style="flex:1" class="${i<sn.i?'done':i===sn.i?'cur':''}"></b>`).join('')}</div>
+    <span class="mono">${h(n.name)}${n.fading?' · fading':''}</span>
+    <div style="font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:10px 0 18px">${h(q.question)}</div>
+    ${q.options.map((o,i)=>`<button class="opt ${a!=null?(i===q.answer?'right':(i===a?'wrong':'')):''}" data-act="snackans" data-i="${i}" ${a!=null?'disabled':''}>${h(o)}</button>`).join('')}
+    ${a!=null?`<div class="why">${h(q.why)}</div>`:''}
+    <div style="margin-top:auto;padding-top:20px">${a!=null?`<button class="btn" style="width:100%;justify-content:center" data-act="snacknext">${sn.i+1<sn.qs.length?'Lock it in →':'See how I did →'}</button>`:''}</div>
+  </div></div>`;
+}
+
+/* ---------------- settings ---------------- */
+function openSettings(){
+  $('#layer').innerHTML = `<div class="modal" data-act="closemodal-bg"><div class="mbox">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono">Settings</span><button class="linkbtn" data-act="closemodal">Close ✕</button></div>
+    <h2 class="display" style="font-size:28px;margin:10px 0 6px">Bring your own Claude key</h2>
+    <p class="muted" style="font-size:14px;line-height:1.5">Your key is saved only in this browser (localStorage) and sent only to api.anthropic.com. Get one at console.anthropic.com → API keys. Usage is billed to your Anthropic account.</p>
+    <div class="field"><label class="mono" for="k">API key</label><input id="k" type="password" placeholder="sk-ant-…" value="${h(getKey())}" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label class="mono" for="m">Model</label><select id="m">${MODELS.map(m=>`<option value="${m.id}" ${m.id===getModel()?'selected':''}>${m.label}</option>`).join('')}</select></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn" data-act="savekey">Save</button><button class="btn ghost" data-act="testkey">Save and test</button>${getKey()?'<button class="btn ghost" data-act="forgetkey">Forget key</button>':''}</div>
+    <div id="testout" class="muted" style="font-size:14px;margin-top:14px"></div>
+    <hr style="border:0;border-top:1px solid var(--rule);margin:22px 0 14px">
+    <button class="linkbtn" data-act="resetdata">Reset demo data (map, streak, generated sessions)</button>
+  </div></div>`;
+}
+function saveKey(){ const k=$('#k').value.trim(); if(k) localStorage.setItem(KEY_LS,k); else localStorage.removeItem(KEY_LS); localStorage.setItem(MODEL_LS,$('#m').value); }
+
+/* ---------------- events ---------------- */
+document.addEventListener('click', async e=>{
+  const t = e.target.closest('[data-act]'); if(!t) return;
+  const act = t.dataset.act, id = t.dataset.id;
+  if(act==='closemodal-bg' && e.target!==t) return;
+  switch(act){
+    case 'settings': openSettings(); break;
+    case 'closemodal': case 'closemodal-bg': $('#layer').innerHTML=''; break;
+    case 'savekey': saveKey(); $('#layer').innerHTML=''; toast(live()?'Key saved. Brainica is live.':'Key cleared. Demo mode.'); render(); break;
+    case 'testkey': saveKey(); $('#testout').innerHTML='<span class="spin"></span> Testing…';
+      try{ const r = await claude({messages:[{role:'user',content:'Reply with exactly: ready'}], max_tokens:1000}); $('#testout').innerHTML='✓ Connected. '+h(getModel())+' says “'+h(r.slice(0,40))+'”.'; }
+      catch(err){ $('#testout').textContent='✕ '+err.message; } break;
+    case 'forgetkey': localStorage.removeItem(KEY_LS); $('#layer').innerHTML=''; toast('Key removed from this browser.'); render(); break;
+    case 'resetdata': if(confirm('Reset the map, streak and generated sessions in this browser?')){ S = seed(); save(); $('#layer').innerHTML=''; go('#/'); render(); } break;
+    case 'home': SESSION=null; go('#/'); break;
+    case 'node':
+      if(editPath){ const n=node(id); if(n.path) n.path=null; else n.path=pathNodes().length+1; renumberPath(); save(); renderHome(); }
+      else go('#/topic/'+id); break;
+    case 'closepanel': go('#/'); break;
+    case 'editpath': editPath=!editPath; renderHome(); break;
+    case 'togglepath': { const n=node(id); if(n.path) n.path=null; else n.path=pathNodes().length+1; renumberPath(); save(); render(); break; }
+    case 'pathup': { const n=node(id); const prev=pathNodes().find(x=>x.path===n.path-1); if(prev){prev.path++; n.path--;} save(); render(); break; }
+    case 'removenode': if(confirm('Remove '+node(id).name+' from your map?')){ S.nodes=S.nodes.filter(n=>n.id!==id); renumberPath(); save(); go('#/'); } break;
+    case 'start': if(id) go(`#/start/${id}/${t.dataset.mode}`); break;
+    case 'regen': delete S.plans[id]; save(); render(); break;
+    case 'begin': beginSession(); break;
+    case 'next': SESSION.i++; TUTOR=[]; SESSION.ans.checkShown=false; renderCard(); break;
+    case 'toggleread': SESSION.ans.read=!SESSION.ans.read; renderCard(); break;
+    case 'showcheck': SESSION.ans.checkShown=true; renderCard(); break;
+    case 'answer': {
+      const k=t.dataset.key, i=+t.dataset.i, s=SESSION;
+      if(k==='ex') s.ans.ex=i;
+      else if(k==='surprise'){ s.ans.surprise=i; const st=s.steps[s.i], ok=i===s.ans.surpriseQ.answer; const n=node(st.nid); if(ok){ n.fading=false; s.reinked.push(n.id);} else s.slipped.push(n.id); save(); }
+      else if(k.startsWith('spot')) s.spot[+k.slice(4)]=i;
+      renderCard(); break; }
+    case 'endsession': if(confirm('End the session here? Progress so far is saved.')) finishSession(true); break;
+    case 'idk': askTutor("I don't know.", 'idk'); break;
+    case 'nudge': askTutor('Give me a nudge, not the answer.', 'nudge'); break;
+    case 'cleartutor': TUTOR=[]; $('#tutorlog').innerHTML=''; break;
+    case 'rpgrade': await gradeRoleplay(); break;
+    case 'rpretry': SESSION.chat=[]; SESSION.rpGrade=null; renderCard(); break;
+    case 'goend': go('#/end'); break;
+    case 'doctab': DOC.tab=t.dataset.t; renderDoc(); break;
+    case 'extract': extractTopics(); break;
+    case 'togglefound': DOC.off[t.dataset.i]=!DOC.off[t.dataset.i]; renderDoc(); break;
+    case 'addfound': { const n=addTopics(DOC.found.filter((_,i)=>!DOC.off[i])); DOC.found=null; toast(`Added ${n} to your map. Tap one to start.`); go('#/'); break; }
+    case 'snackans': SNACK.cur=+t.dataset.i; renderSnack(); break;
+    case 'snacknext': {
+      const sn=SNACK, n=sn.nodes[sn.i], ok=sn.cur===sn.qs[sn.i].answer, from=n.level??0;
+      if(ok){ n.fading=false; sn.res.push({nid:n.id,ok:true}); } else { n.level=Math.max(0,from-1); n.fading=true; sn.res.push({nid:n.id,ok:false,from,to:n.level}); }
+      save(); sn.i++; sn.cur=null; if(sn.i>=sn.qs.length) sn.finished=true; renderSnack(); break; }
+    case 'snackdone': SNACK=null; go('#/'); break;
+  }
+});
+document.addEventListener('submit', async e=>{
+  const f = e.target.closest('[data-form]'); if(!f) return; e.preventDefault();
+  const kind = f.dataset.form;
+  if(kind==='ask'){ const q=f.q.value.trim(); if(!q) return; f.q.value=''; askTutor(q,'ask'); }
+  if(kind==='add'){
+    const q=f.q.value.trim(); if(!q) return;
+    if(!live()){ const n=addTopics([{name:q.replace(/^(how|what|learn)\s+/i,'').replace(/^\w/,c=>c.toUpperCase()).slice(0,40),area:'other',why:'You asked for it.'}]); toast(n?'Added. Add your API key to have Claude sort and plan it.':'Already on your map.'); return renderHome(); }
+    f.querySelector('button').innerHTML='<span class="spin"></span>';
+    try{ const out = await claude({effort:'low', system:'A founder typed what they want to learn. Turn it into 1-3 specific map topics.', messages:[{role:'user',content:`They typed: "${q}". Already on the map: ${S.nodes.map(n=>n.name).join(', ')}. Areas: fund, ai, sell, mind, other. Use "your note" for where.`}], schema:TOPICS_SCHEMA});
+      const n = addTopics(out.topics); toast(n?`Added ${out.topics.map(t=>t.name).join(', ')}.`:'Those are already on your map.'); }
+    catch(err){ apiError(err); }
+    renderHome();
+  }
+  if(kind==='rp'){
+    const txt=f.t.value.trim(); if(!txt) return;
+    const s=SESSION, r=s.plan.roleplay;
+    s.chat.push({me:true,text:txt}); s.chat.push({loading:true}); renderCard();
+    try{
+      let reply;
+      if(live()){
+        const msgs=[]; s.chat.filter(m=>!m.loading).forEach(m=>msgs.push({role:m.me?'user':'assistant',content:m.text}));
+        // API conversations must start with a user turn
+        msgs.unshift({role:'user',content:'(The meeting starts.)'});
+        reply = await claude({effort:'low', max_tokens:4000, messages:msgs,
+          system:`Role-play. You are ${r.persona}, ${r.role}. ${r.setup} The person across from you is a founder practising: ${s.plan.goal}. Stay fully in character. Push back like a real ${r.role.toLowerCase()} would: probe vague claims, ask one pointed follow-up at a time. 1-3 sentences, spoken style, no stage directions. After about 4 exchanges, if they've done well, signal you're satisfied.`});
+      } else reply = SCRIPTED_MAYA[Math.min(s.chat.filter(m=>m.me).length-1, SCRIPTED_MAYA.length-1)];
+      s.chat[s.chat.length-1] = {text:reply};
+    }catch(err){ s.chat.pop(); apiError(err); }
+    renderCard();
+  }
+  if(kind==='real'){
+    const txt=f.t.value.trim(); if(!txt) return toast('Write something first.');
+    const s=SESSION; s.realText=txt;
+    const btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.innerHTML='<span class="spin"></span> Grading…';
+    try{ s.realGrade = live()? await grade({rubric:s.plan.real.rubric, task:s.plan.real.task, submission:txt}) : sampleGrade(s.plan.real.rubric); }
+    catch(err){ apiError(err); }
+    renderCard();
+  }
+});
+async function gradeRoleplay(){
+  const s=SESSION, r=s.plan.roleplay;
+  const transcript = s.chat.filter(m=>!m.loading).map(m=>(m.me?'FOUNDER: ':r.persona.toUpperCase()+': ')+m.text).join('\n');
+  const b=$('[data-act=rpgrade]'); if(b) b.innerHTML='<span class="spin"></span> Grading…';
+  try{ s.rpGrade = live()? await grade({rubric:r.rubric, task:`Role-play with ${r.persona} (${r.role}). Grade only the FOUNDER's lines.`, submission:transcript}) : sampleGrade(r.rubric); }
+  catch(e){ apiError(e); }
+  renderCard();
+}
+
+render();
+</script>
+</body>
+</html>
